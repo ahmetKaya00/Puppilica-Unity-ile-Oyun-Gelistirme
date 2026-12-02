@@ -56,5 +56,32 @@ PrefabInstance:
     m_RemovedGameObjects:
     - {fileID: 2540614850499625636, guid: be982b63f019d3b45977996a50eea92a, type: 3}
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1164960265407662950, guid: be982b63f019d3b45977996a50eea92a, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: -1854007522712636797}
   m_SourcePrefab: {fileID: 100100000, guid: be982b63f019d3b45977996a50eea92a, type: 3}
+--- !u!1 &6275231302712603162 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1164960265407662950, guid: be982b63f019d3b45977996a50eea92a, type: 3}
+  m_PrefabInstance: {fileID: 5133220320085883260}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &-1854007522712636797
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6275231302712603162}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 959643db0ac3cc04f91966f42d51c1fb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CoinSpawner
+  coinPrefab: {fileID: 796239728431178652, guid: 83cc5d7e533943d44a65726ec23621b8, type: 3}
+  tileLength: 20
+  laneDistance: 3
+  coinSpacing: 2.2
+  groundHeight: 0.4
+  jumpArcHeight: 2.6
+  spawnChance: 0.8

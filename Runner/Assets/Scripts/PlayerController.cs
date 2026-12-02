@@ -7,6 +7,8 @@ public class PlayerController : MonoBehaviour
 {
     [Header("Hareket Ayarları")]
     [SerializeField] private float forwardSpeed = 12f;
+    [SerializeField] private float maxSpeed = 30f;
+    [SerializeField] private float speedIncreaseRate = 0.4f;
     [SerializeField] private float laneDistance = 3f;
     [SerializeField] private float laneChangeSpeed = 15f;
     [SerializeField] private float jumpForce = 6f;
@@ -38,6 +40,15 @@ public class PlayerController : MonoBehaviour
         inputActions.Player.TouchPress.started -= OnTouchStarted;
         inputActions.Player.TouchPress.canceled -= OnTouchEnded;
         inputActions.Disable();
+    }
+    private void Update()
+    {
+        if (GameManager.Instance != null && GameManager.Instance.IsGameOver) return;
+
+        if(forwardSpeed < maxSpeed)
+        {
+            forwardSpeed += speedIncreaseRate * Time.deltaTime;
+        }
     }
 
     private void OnTouchStarted(InputAction.CallbackContext context)
@@ -103,9 +114,16 @@ public class PlayerController : MonoBehaviour
         }
         else if (collision.gameObject.CompareTag("Obstacle"))
         {
-            SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+            GameManager.Instance.TriggerGameOver();
         }
     }
 
-
+    private void OnTriggerEnter(Collider other)
+    {
+        if(other.CompareTag("Coin"))
+        {
+            GameManager.Instance.AddCoin(1);
+            Destroy(other.gameObject);
+        }
+    }
 }
