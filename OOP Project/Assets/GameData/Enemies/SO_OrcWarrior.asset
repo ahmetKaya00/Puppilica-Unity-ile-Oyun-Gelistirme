@@ -16,7 +16,13 @@ MonoBehaviour:
   description: "D\xFC\u015Fman a\xE7\u0131klamas\u0131..."
   enemyIcon: {fileID: 10911, guid: 0000000000000000f000000000000000, type: 0}
   maxHealth: 120
-  moveSpeed: 3
+  patrolSpeed: 2
+  chaseSpeed: 5
   baseDamage: 25
   armor: 10
   maxMana: 0
+  viewRadius: 12
+  viewAngle: 90
+  waypointWaitTime: 1.5
+  attackRange: 2.2
+  attackCooldown: 1.5

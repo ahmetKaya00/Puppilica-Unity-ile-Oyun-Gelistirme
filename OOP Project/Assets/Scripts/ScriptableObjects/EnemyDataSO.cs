@@ -9,9 +9,17 @@ public class EnemyDataSO : ScriptableObject
     public Sprite enemyIcon;
 
     public float maxHealth = 100f;
-    public float moveSpeed = 3.5f;
+    public float patrolSpeed = 2f;
+    public float chaseSpeed = 4.5f;
     public float baseDamage = 15f;
 
     public float armor = 0f;
     public float maxMana = 0f;
+
+    public float viewRadius = 14f;
+    [Range(0f, 360f)]
+    public float viewAngle = 90f;
+    public float waypointWaitTime = 2f;
+    public float attackRange = 2f;
+    public float attackCooldown = 1.5f;
 }
